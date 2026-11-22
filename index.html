@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>imob. — Генератор прайсов для печати</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --brand: #ff5714;
+      --brand-dark: #e04609;
+      --brand-soft: #fff3ed;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-pill {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--brand);
+      letter-spacing: -0.04em;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .topbar p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #f9fafb;
+    }
+
+    button.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+      box-shadow: 0 4px 12px rgba(255, 87, 20, 0.22);
+    }
+
+    button.primary:hover {
+      background: var(--brand-dark);
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 960px) {
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .insert-top-btn {
+      padding: 5px 10px;
+      font-size: 11.5px;
+      border-radius: 8px;
+      background: var(--brand-soft);
+      border-color: #ffd5c3;
+      color: var(--brand-dark);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .insert-top-btn:hover {
+      background: #ffe7dc;
+    }
+
+    .bank-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .bank-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .bank-tab.active {
+      border-color: var(--text);
+      background: #fafafa;
+      box-shadow: 0 0 0 1px var(--text);
+    }
+
+    .bank-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .rates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--brand);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mode-btn {
+      padding: 8px 10px;
+      font-size: 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .mode-btn.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-dark);
+    }
+
+    .editor-head {
+      display: grid;
+      grid-template-columns: 1.5fr 0.75fr 0.95fr 0.95fr 66px;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 0 2px 6px;
+    }
+
+    .editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .editor-row {
+      display: grid;
+      grid-template-columns: 1.5fr 0.75fr 0.95fr 0.95fr 66px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .editor-row input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .editor-row input:focus {
+      outline: none;
+      border-color: var(--brand);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 4px;
+      justify-content: flex-end;
+    }
+
+    .mini-btn {
+      padding: 5px 7px;
+      border-radius: 7px;
+      font-size: 12px;
+      line-height: 1;
+      color: var(--muted);
+    }
+
+    .mini-btn.insert-btn:hover {
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      border-color: #ffd5c3;
+    }
+
+    .mini-btn.del-btn:hover {
+      color: #dc2626;
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .bulk-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+    }
+
+    @media (max-width: 720px) {
+      .editor-head { display: none; }
+      .editor-row {
+        grid-template-columns: 1fr 1fr;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .row-actions {
+        grid-column: span 2;
+        justify-content: flex-end;
+      }
+      .bulk-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-stage {
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+      padding-bottom: 12px;
+    }
+
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10mm 11mm;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .a4-fit-box {
+      width: 100%;
+      transform-origin: top left;
+    }
+
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .imob-logo {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--brand);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .sheet-subtitle {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .bank-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+
+    .bank-icon-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .bank-badge-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bank-badge-name {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .bank-badge-sub {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .price-table-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+    }
+
+    table.imob-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: auto;
+      font-size: 11.5px;
+    }
+
+    table.imob-table thead th {
+      background: linear-gradient(90deg, #ff5b14 0%, #ff4500 100%);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 8px;
+      font-size: 11px;
+      line-height: 1.2;
+    }
+
+    table.imob-table thead th.center,
+    table.imob-table tbody td.center {
+      text-align: center;
+    }
+
+    table.imob-table tbody tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    table.imob-table tbody td {
+      padding: 6.5px 8px;
+      border-bottom: 1px solid #f0f1f3;
+      vertical-align: middle;
+      line-height: 1.25;
+    }
+
+    table.imob-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .model-name {
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .storage-text {
+      font-weight: 600;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    .variant-pill {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #f3f4f6;
+      color: #374151;
+      white-space: nowrap;
+    }
+
+    .variant-pill.sim {
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+    }
+
+    .cash-pill {
+      display: inline-block;
+      font-weight: 800;
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .inst-cell {
+      white-space: nowrap;
+    }
+
+    .inst-total {
+      display: block;
+      font-weight: 700;
+      color: #111827;
+      font-size: 11px;
+    }
+
+    .inst-monthly {
+      display: block;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 9.5px;
+    }
+
+    table.imob-table.wide-cols .inst-total,
+    table.imob-table.wide-cols .inst-monthly {
+      display: inline;
+      font-size: 11.5px;
+    }
+    table.imob-table.wide-cols .inst-monthly::before {
+      content: " / ";
+      color: #9ca3af;
+    }
+
+    .sheet-contacts {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .sheet-footnote {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brand-dark);
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .app {
+        max-width: none;
+        width: 210mm;
+        margin: 0;
+        padding: 0;
+      }
+
+      .topbar,
+      .builder-grid {
+        display: none !important;
+      }
+
+      .preview-stage {
+        display: block;
+        overflow: visible;
+        padding: 0;
+      }
+
+      .a4-page {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 10mm 11mm !important;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="logo-pill">imob.</div>
+        <div>
+          <h1>Генератор прайсов для печати (Авто-формат А4)</h1>
+          <p>Добавляй модели сверху, снизу или между строк — всё автоматически вписывается в 1 лист А4</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" onclick="printA4()">Распечатать А4</button>
+      </div>
+    </div>
+
+    <div class="builder-grid">
+      <div class="panel">
+        <div class="panel-title">
+          <span>1. Модели и цена на нал (₸)</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="rowCountBadge" style="font-weight:600; color:var(--brand-dark);"></span>
+            <button type="button" class="insert-top-btn" onclick="addRowAt(0)">+ Добавить в начало</button>
+          </div>
+        </div>
+
+        <div class="editor-head">
+          <div>Модель</div>
+          <div>Жады</div>
+          <div>eSIM Нал</div>
+          <div>SIM Нал</div>
+          <div style="text-align:right;">Место</div>
+        </div>
+
+        <div class="editor-list" id="editorList"></div>
+
+        <div style="margin-top:10px;">
+          <button type="button" style="width:100%;" onclick="addRowAt(state.items.length)">+ Добавить модель в конец списка</button>
+        </div>
+
+        <div class="bulk-bar">
+          <div class="field">
+            <label for="bulkAdjustInput">Коррекция нала на все позиции (₸)</label>
+            <input type="number" id="bulkAdjustInput" step="5000" placeholder="Напр. -10000 или 15000" />
+          </div>
+          <div class="field">
+            <label for="footnoteInput">Примечание внизу листа</label>
+            <input type="text" id="footnoteInput" value="*Жеңілдікпен баға тек қолма-қол төлем кезінде" />
+          </div>
+          <button type="button" onclick="applyBulkAdjust()">Применить ко всем</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">2. Банк и проценты на месяца</div>
+
+        <div class="bank-tabs">
+          <button type="button" class="bank-tab active" data-bank="kaspi" onclick="selectBank('kaspi')">
+            <span class="bank-dot" style="background:#ef4444"></span> Kaspi
+          </button>
+          <button type="button" class="bank-tab" data-bank="halyk" onclick="selectBank('halyk')">
+            <span class="bank-dot" style="background:#10b981"></span> Halyk
+          </button>
+          <button type="button" class="bank-tab" data-bank="home" onclick="selectBank('home')">
+            <span class="bank-dot" style="background:#f97316"></span> Home
+          </button>
+        </div>
+
+        <div class="rates-grid" id="ratesGrid"></div>
+
+        <div class="field">
+          <label>Какие версии выводить на печать</label>
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" data-mode="both" onclick="setVariantMode('both')">eSIM + SIM</button>
+            <button type="button" class="mode-btn" data-mode="esim" onclick="setVariantMode('esim')">Только eSIM</button>
+            <button type="button" class="mode-btn" data-mode="sim" onclick="setVariantMode('sim')">Только SIM</button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; padding:10px 12px; background:#f9fafb; border-radius:10px; font-size:12px; color:var(--muted);">
+          <b>Подсказка:</b> если оставить поле процента пустым, этот столбик автоматически не выводится в прайс и на печать.
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-stage">
+      <div class="a4-page" id="a4Page">
+        <div class="a4-fit-box" id="a4FitBox">
+          <div class="sheet-top">
+            <div>
+              <div class="imob-logo">imob.</div>
+              <div class="sheet-subtitle" id="sheetDateLine">Прайс-лист · Рассрочка и оплата наличными</div>
+            </div>
+            <div class="bank-card-badge" id="bankBadge"></div>
+          </div>
+
+          <div class="price-table-wrap">
+            <table class="imob-table" id="imobTable">
+              <thead>
+                <tr id="printHead"></tr>
+              </thead>
+              <tbody id="printBody"></tbody>
+            </table>
+          </div>
+
+          <div class="sheet-contacts">
+            <span>Instagram: @imob_aqtobe</span>
+            <span>Тел: 8 707 302 80 40</span>
+            <span>Адрес: 11 мкр, 144Б к3</span>
+          </div>
+          <div class="sheet-footnote" id="outFootnote">*Жеңілдікпен баға тек қолма-қол төлем кезінде</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'imob_price_printer_v4';
+
+    const INITIAL_ITEMS = [
+      { id: 1,  model: 'iPhone 16',         storage: '128GB', esimCash: '',      simCash: 400000  },
+      { id: 2,  model: 'iPhone 17 Pro Max', storage: '256GB', esimCash: 600000,  simCash: 640000  },
+      { id: 3,  model: 'iPhone 17 Pro Max', storage: '512GB', esimCash: 700000,  simCash: 730000  },
+      { id: 4,  model: 'iPhone 18 Pro',     storage: '256GB', esimCash: 700000,  simCash: 750000  },
+      { id: 5,  model: 'iPhone 18 Pro',     storage: '512GB', esimCash: 815000,  simCash: 880000  },
+      { id: 6,  model: 'iPhone 18 Pro',     storage: '1TB',   esimCash: 1050000, simCash: 1125000 },
+      { id: 7,  model: 'iPhone 18 Pro Max', storage: '256GB', esimCash: 795000,  simCash: 810000  },
+      { id: 8,  model: 'iPhone 18 Pro Max', storage: '512GB', esimCash: 915000,  simCash: 935000  },
+      { id: 9,  model: 'iPhone 18 Pro Max', storage: '1TB',   esimCash: 1150000, simCash: 1230000 },
+      { id: 10, model: 'iPhone 18 Pro Max', storage: '2TB',   esimCash: 1410000, simCash: 1490000 }
+    ];
+
+    const BANKS = {
+      kaspi: {
+        name: 'Kaspi.kz',
+        sub: 'Рассрочка / Кредит',
+        color: '#ef4444',
+        logoHtml: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="white" stroke-width="2.4"/><path d="M9 7.5V16.5M9 12L15 7.5M11.5 10.5L15.5 16.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        terms: [6, 12, 24]
+      },
+      halyk: {
+        name: 'Halyk Bank',
+        sub: 'Рассрочка / Бөліп төлеу',
+        color: '#10b981',
+        logoHtml: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 6.5V17.5M17 6.5V17.5M7 12H17" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+        terms: [6, 12, 24]
+      },
+      home: {
+        name: 'Home Credit Bank',
+        sub: 'Рассрочка 6 / 12 / 24 мес',
+        color: '#f97316',
+        logoHtml: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4.5 11L12 5L19.5 11V18.5H14.5V14H9.5V18.5H4.5V11Z" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+        terms: [6, 12, 24]
+      }
+    };
+
+    let state = loadState();
+
+    function defaultState() {
+      return {
+        currentBank: 'kaspi',
+        variantMode: 'both',
+        footnote: '*Жеңілдікпен баға тек қолма-қол төлем кезінде',
+        rates: {
+          kaspi: { 6: '', 12: '18.5', 24: '18.5' },
+          halyk: { 6: '', 12: '', 24: '' },
+          home:  { 6: '', 12: '', 24: '' }
+        },
+        items: JSON.parse(JSON.stringify(INITIAL_ITEMS))
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function fmt(num) {
+      return Math.round(Number(num) || 0).toLocaleString('ru-RU') + ' ₸';
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function selectBank(bank) {
+      state.currentBank = bank;
+      saveState();
+      document.querySelectorAll('.bank-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.bank === bank);
+      });
+      renderRates();
+      renderPrintTable();
+    }
+
+    function setVariantMode(mode) {
+      state.variantMode = mode;
+      saveState();
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      });
+      renderPrintTable();
+    }
+
+    function renderRates() {
+      const box = document.getElementById('ratesGrid');
+      box.innerHTML = '';
+      BANKS[state.currentBank].terms.forEach(m => {
+        const val = state.rates[state.currentBank][m] ?? '';
+        const div = document.createElement('div');
+        div.className = 'field';
+        div.innerHTML = `
+          <label for="r_${m}">${m} мес (%)</label>
+          <input type="number" step="0.1" min="0" id="r_${m}" value="${esc(val)}" placeholder="Пусто = нет" />
+        `;
+        div.querySelector('input').addEventListener('input', e => {
+          state.rates[state.currentBank][m] = e.target.value;
+          saveState();
+          renderPrintTable();
+        });
+        box.appendChild(div);
+      });
+    }
+
+    function renderEditor() {
+      const list = document.getElementById('editorList');
+      list.innerHTML = '';
+
+      state.items.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'editor-row';
+        row.innerHTML = `
+          <input type="text" value="${esc(item.model)}" placeholder="Модель" data-k="model" />
+          <input type="text" value="${esc(item.storage)}" placeholder="Жады" data-k="storage" />
+          <input type="number" step="5000" value="${esc(item.esimCash)}" placeholder="— (нет)" data-k="esimCash" />
+          <input type="number" step="5000" value="${esc(item.simCash)}" placeholder="— (нет)" data-k="simCash" />
+          <div class="row-actions">
+            <button type="button" class="mini-btn insert-btn" title="Вставить модель ниже" onclick="addRowAt(${index + 1})">+</button>
+            <button type="button" class="mini-btn del-btn" title="Удалить строку">✕</button>
+          </div>
+        `;
+
+        row.querySelectorAll('input').forEach(inp => {
+          inp.addEventListener('input', e => {
+            const key = e.target.dataset.k;
+            if (key === 'model' || key === 'storage') {
+              item[key] = e.target.value;
+            } else {
+              item[key] = e.target.value === '' ? '' : Number(e.target.value);
+            }
+            saveState();
+            renderPrintTable();
+          });
+        });
+
+        row.querySelector('.del-btn').addEventListener('click', () => {
+          state.items = state.items.filter(x => x.id !== item.id);
+          saveState();
+          renderEditor();
+          renderPrintTable();
+        });
+
+        list.appendChild(row);
+      });
+    }
+
+    function addRowAt(index) {
+      const safeIndex = Math.max(0, Math.min(index, state.items.length));
+      const newItem = {
+        id: Date.now() + Math.random(),
+        model: '',
+        storage: '256GB',
+        esimCash: '',
+        simCash: ''
+      };
+      state.items.splice(safeIndex, 0, newItem);
+      saveState();
+      renderEditor();
+      renderPrintTable();
+
+      const rows = document.querySelectorAll('#editorList .editor-row');
+      if (rows[safeIndex]) {
+        const modelInput = rows[safeIndex].querySelector('[data-k="model"]');
+        if (modelInput) {
+          modelInput.scrollIntoView({ block: 'nearest' });
+          modelInput.focus();
+        }
+      }
+    }
+
+    function applyBulkAdjust() {
+      const val = parseFloat(document.getElementById('bulkAdjustInput').value);
+      if (Number.isNaN(val)) return;
+      state.items = state.items.map(it => ({
+        ...it,
+        esimCash: it.esimCash !== '' && it.esimCash !== null ? Math.max(0, Number(it.esimCash) + val) : '',
+        simCash: it.simCash !== '' && it.simCash !== null ? Math.max(0, Number(it.simCash) + val) : ''
+      }));
+      saveState();
+      renderEditor();
+      renderPrintTable();
+    }
+
+    function getActiveTerms() {
+      const cfg = BANKS[state.currentBank];
+      return cfg.terms
+        .filter(m => {
+          const v = state.rates[state.currentBank][m];
+          return v !== '' && v !== null && v !== undefined && !Number.isNaN(parseFloat(v));
+        })
+        .map(m => ({ months: m, rate: parseFloat(state.rates[state.currentBank][m]) }));
+    }
+
+    function fitToA4() {
+      const page = document.getElementById('a4Page');
+      const box = document.getElementById('a4FitBox');
+
+      box.style.transform = 'none';
+      box.style.width = '100%';
+
+      const cs = getComputedStyle(page);
+      const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+
+      const availW = page.clientWidth - padX;
+      const mmToPx = page.offsetWidth / 210;
+      const targetPageH = 297 * mmToPx;
+      const availH = targetPageH - padY;
+
+      const contentW = box.scrollWidth;
+      const contentH = box.scrollHeight;
+
+      const scaleW = contentW > availW ? availW / contentW : 1;
+      const scaleH = contentH > availH ? availH / contentH : 1;
+      const scale = Math.min(1, scaleW, scaleH);
+
+      if (scale < 1) {
+        box.style.width = (100 / scale) + '%';
+        box.style.transform = `scale(${scale})`;
+      } else {
+        box.style.width = '100%';
+        box.style.transform = 'none';
+      }
+    }
+
+    function printA4() {
+      fitToA4();
+      setTimeout(() => {
+        window.print();
+      }, 60);
+    }
+
+    function renderPrintTable() {
+      const cfg = BANKS[state.currentBank];
+      const activeTerms = getActiveTerms();
+      const table = document.getElementById('imobTable');
+
+      if (activeTerms.length <= 2) {
+        table.classList.add('wide-cols');
+      } else {
+        table.classList.remove('wide-cols');
+      }
+
+      document.getElementById('bankBadge').innerHTML = `
+        <div class="bank-icon-box" style="background:${cfg.color}">${cfg.logoHtml}</div>
+        <div class="bank-badge-text">
+          <span class="bank-badge-name">${cfg.name}</span>
+          <span class="bank-badge-sub">${cfg.sub}</span>
+        </div>
+      `;
+
+      const today = new Date().toLocaleDateString('ru-RU');
+      document.getElementById('sheetDateLine').textContent = `Прайс-лист от ${today} · Итого / в месяц`;
+      document.getElementById('outFootnote').textContent = state.footnote;
+
+      const head = document.getElementById('printHead');
+      let th = `<th>Модель</th><th class="center">Жады</th><th class="center">Тип</th><th class="center">Нал</th>`;
+      activeTerms.forEach(t => {
+        th += `<th class="center">${t.months} мес (${t.rate}%)</th>`;
+      });
+      head.innerHTML = th;
+
+      const body = document.getElementById('printBody');
+      body.innerHTML = '';
+      let renderedRows = 0;
+
+      state.items.forEach(item => {
+        const variants = [];
+        if ((state.variantMode === 'both' || state.variantMode === 'esim') && item.esimCash !== '' && item.esimCash !== null) {
+          variants.push({ type: 'eSIM', cash: Number(item.esimCash), isSim: false });
+        }
+        if ((state.variantMode === 'both' || state.variantMode === 'sim') && item.simCash !== '' && item.simCash !== null) {
+          variants.push({ type: 'SIM', cash: Number(item.simCash), isSim: true });
+        }
+
+        variants.forEach(v => {
+          renderedRows++;
+          const finalCash = Math.max(0, v.cash);
+
+          let rowHtml = `
+            <td class="model-name">${esc(item.model)}</td>
+            <td class="center storage-text">${esc(item.storage)}</td>
+            <td class="center"><span class="variant-pill ${v.isSim ? 'sim' : ''}">${v.type}</span></td>
+            <td class="center"><span class="cash-pill">${fmt(finalCash)}</span></td>
+          `;
+
+          activeTerms.forEach(t => {
+            const total = finalCash * (1 + t.rate / 100);
+            const monthly = total / t.months;
+            rowHtml += `
+              <td class="center inst-cell">
+                <span class="inst-total">${fmt(total)}</span><span class="inst-monthly">${fmt(monthly)}/мес</span>
+              </td>
+            `;
+          });
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = rowHtml;
+          body.appendChild(tr);
+        });
+      });
+
+      document.getElementById('rowCountBadge').textContent = `Строк в прайсе: ${renderedRows}`;
+
+      requestAnimationFrame(fitToA4);
+    }
+
+    document.getElementById('footnoteInput').value = state.footnote;
+    document.getElementById('footnoteInput').addEventListener('input', e => {
+      state.footnote = e.target.value;
+      saveState();
+      renderPrintTable();
+    });
+
+    window.addEventListener('resize', fitToA4);
+    window.addEventListener('beforeprint', fitToA4);
+
+    document.querySelectorAll('.bank-tab').forEach(b => {
+      b.classList.toggle('active', b.dataset.bank === state.currentBank);
+    });
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.mode === state.variantMode);
+    });
+    renderRates();
+    renderEditor();
+    renderPrintTable();
+  </script>
+</body>
+</html>

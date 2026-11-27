@@ -341,31 +341,42 @@
 
     .a4-page {
       width: 210mm;
-      min-height: 297mm;
+      height: 297mm;
+      flex-shrink: 0;
       background: #ffffff;
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 10mm 11mm;
+      padding: 9mm 9mm;
       box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
       position: relative;
       overflow: hidden;
     }
 
+    .a4-page.exporting {
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    /* Все размеры листа считаются от двух переменных, которые подбирает JS:
+       --fs — шрифт таблицы, --hs — шрифт шапки и подвала */
     .a4-fit-box {
       width: 100%;
-      transform-origin: top left;
+      --fs: 12px;
+      --hs: 12px;
     }
 
     .sheet-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 1em;
+      margin-bottom: 1em;
+      font-size: var(--hs);
     }
 
     .imob-logo {
-      font-size: 32px;
+      font-size: 2.8em;
       font-weight: 800;
       color: var(--brand);
       letter-spacing: -0.04em;
@@ -373,32 +384,40 @@
     }
 
     .sheet-subtitle {
-      font-size: 11.5px;
+      font-size: 1em;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 0.25em;
       font-weight: 500;
     }
 
     .bank-card-badge {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 14px;
-      border-radius: 12px;
+      gap: 0.8em;
+      padding: 0.6em 1.1em;
+      border-radius: 1em;
       border: 1.5px solid var(--line);
       background: #fafafa;
       flex-shrink: 0;
     }
 
-    .bank-icon-box {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 800;
+    .bank-card-badge.has-logo {
+      padding: 0.5em 0.9em;
+      background: #fff;
+    }
+
+    .bank-logo-img {
+      display: block;
+      height: 3.2em;
+      max-width: 16em;
+      object-fit: contain;
+    }
+
+    .bank-wordmark {
+      font-size: 1.7em;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
     }
 
     .bank-badge-text {
@@ -406,17 +425,11 @@
       flex-direction: column;
     }
 
-    .bank-badge-name {
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
     .bank-badge-sub {
-      font-size: 10px;
+      font-size: 0.85em;
       color: var(--muted);
       font-weight: 600;
-      margin-top: 2px;
+      margin-top: 0.3em;
     }
 
     .price-table-wrap {
@@ -429,7 +442,7 @@
       width: 100%;
       border-collapse: collapse;
       table-layout: auto;
-      font-size: 11.5px;
+      font-size: var(--fs);
     }
 
     table.imob-table thead th {
@@ -437,8 +450,8 @@
       color: #ffffff;
       font-weight: 700;
       text-align: left;
-      padding: 8px 8px;
-      font-size: 11px;
+      padding: 0.7em 0.7em;
+      font-size: 0.95em;
       line-height: 1.2;
     }
 
@@ -452,7 +465,7 @@
     }
 
     table.imob-table tbody td {
-      padding: 6.5px 8px;
+      padding: 0.55em 0.7em;
       border-bottom: 1px solid #f0f1f3;
       vertical-align: middle;
       line-height: 1.25;
@@ -476,10 +489,10 @@
 
     .variant-pill {
       display: inline-block;
-      font-size: 9.5px;
+      font-size: 0.82em;
       font-weight: 700;
-      padding: 2px 5px;
-      border-radius: 5px;
+      padding: 0.2em 0.5em;
+      border-radius: 0.45em;
       background: #f3f4f6;
       color: #374151;
       white-space: nowrap;
@@ -495,9 +508,9 @@
       font-weight: 800;
       color: var(--brand-dark);
       background: var(--brand-soft);
-      padding: 3px 7px;
+      padding: 0.25em 0.6em;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 1em;
       white-space: nowrap;
     }
 
@@ -509,20 +522,20 @@
       display: block;
       font-weight: 700;
       color: #111827;
-      font-size: 11px;
+      font-size: 1em;
     }
 
     .inst-monthly {
       display: block;
       color: var(--muted);
       font-weight: 600;
-      font-size: 9.5px;
+      font-size: 0.85em;
     }
 
     table.imob-table.wide-cols .inst-total,
     table.imob-table.wide-cols .inst-monthly {
       display: inline;
-      font-size: 11.5px;
+      font-size: 1em;
     }
     table.imob-table.wide-cols .inst-monthly::before {
       content: " / ";
@@ -533,21 +546,51 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      padding-top: 10px;
+      gap: 0.8em;
+      margin-top: 1em;
+      padding-top: 0.8em;
       border-top: 1px solid var(--line);
-      font-size: 11px;
+      font-size: var(--hs);
       font-weight: 600;
       color: #374151;
     }
 
     .sheet-footnote {
-      margin-top: 6px;
+      margin-top: 0.5em;
       text-align: center;
-      font-size: 11px;
+      font-size: var(--hs);
       font-weight: 600;
       color: var(--brand-dark);
+    }
+
+    .logo-upload {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .logo-upload img {
+      height: 28px;
+      max-width: 120px;
+      object-fit: contain;
+    }
+
+    .logo-upload button {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .busy {
+      opacity: 0.6;
+      pointer-events: none;
     }
 
     @media print {
@@ -592,7 +635,8 @@
         border-radius: 0 !important;
         box-shadow: none !important;
         margin: 0 !important;
-        padding: 10mm 11mm !important;
+        padding: 9mm 9mm !important;
+        overflow: hidden;
         page-break-after: avoid;
         break-after: avoid;
       }
@@ -606,10 +650,12 @@
         <div class="logo-pill">imob.</div>
         <div>
           <h1>Генератор прайсов для печати (Авто-формат А4)</h1>
-          <p>Добавляй модели сверху, снизу или между строк — всё автоматически вписывается в 1 лист А4</p>
+          <p>Добавляй модели сверху, снизу или между строк — прайс сам растягивается на весь лист А4</p>
         </div>
       </div>
       <div class="actions">
+        <button type="button" id="btnPdf" onclick="downloadPDF()">Скачать PDF</button>
+        <button type="button" id="btnPng" onclick="downloadImage()">Скачать фото</button>
         <button type="button" class="primary" onclick="printA4()">Распечатать А4</button>
       </div>
     </div>
@@ -656,15 +702,18 @@
 
         <div class="bank-tabs">
           <button type="button" class="bank-tab active" data-bank="kaspi" onclick="selectBank('kaspi')">
-            <span class="bank-dot" style="background:#ef4444"></span> Kaspi
+            <span class="bank-dot" style="background:#F14635"></span> Kaspi
           </button>
           <button type="button" class="bank-tab" data-bank="halyk" onclick="selectBank('halyk')">
-            <span class="bank-dot" style="background:#10b981"></span> Halyk
+            <span class="bank-dot" style="background:#00805F"></span> Halyk
           </button>
           <button type="button" class="bank-tab" data-bank="home" onclick="selectBank('home')">
-            <span class="bank-dot" style="background:#f97316"></span> Home
+            <span class="bank-dot" style="background:#E21A1A"></span> Home
           </button>
         </div>
+
+        <div class="logo-upload" id="logoUpload"></div>
+        <input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" />
 
         <div class="rates-grid" id="ratesGrid"></div>
 
@@ -678,7 +727,7 @@
         </div>
 
         <div style="margin-top:14px; padding:10px 12px; background:#f9fafb; border-radius:10px; font-size:12px; color:var(--muted);">
-          <b>Подсказка:</b> если оставить поле процента пустым, этот столбик автоматически не выводится в прайс и на печать.
+          <b>Подсказка:</b> если оставить поле процента пустым, этот столбик не выводится в прайс. Сами проценты на листе не печатаются — только сроки и суммы.
         </div>
       </div>
     </div>
@@ -730,26 +779,25 @@
       { id: 10, model: 'iPhone 18 Pro Max', storage: '2TB',   esimCash: 1410000, simCash: 1490000 }
     ];
 
+    // Без загруженного логотипа банк показывается надписью в фирменном цвете.
+    // Оригинальный логотип загружается кнопкой «Загрузить логотип» и хранится в браузере.
     const BANKS = {
       kaspi: {
         name: 'Kaspi.kz',
         sub: 'Рассрочка / Кредит',
-        color: '#ef4444',
-        logoHtml: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="white" stroke-width="2.4"/><path d="M9 7.5V16.5M9 12L15 7.5M11.5 10.5L15.5 16.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        color: '#F14635',
         terms: [6, 12, 24]
       },
       halyk: {
         name: 'Halyk Bank',
         sub: 'Рассрочка / Бөліп төлеу',
-        color: '#10b981',
-        logoHtml: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 6.5V17.5M17 6.5V17.5M7 12H17" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+        color: '#00805F',
         terms: [6, 12, 24]
       },
       home: {
         name: 'Home Credit Bank',
-        sub: 'Рассрочка 6 / 12 / 24 мес',
-        color: '#f97316',
-        logoHtml: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4.5 11L12 5L19.5 11V18.5H14.5V14H9.5V18.5H4.5V11Z" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+        sub: 'Рассрочка',
+        color: '#E21A1A',
         terms: [6, 12, 24]
       }
     };
@@ -766,6 +814,7 @@
           halyk: { 6: '', 12: '', 24: '' },
           home:  { 6: '', 12: '', 24: '' }
         },
+        logos: {},
         items: JSON.parse(JSON.stringify(INITIAL_ITEMS))
       };
     }
@@ -775,7 +824,9 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
-        return { ...defaultState(), ...parsed };
+        const st = { ...defaultState(), ...parsed };
+        if (!st.logos || typeof st.logos !== 'object') st.logos = {};
+        return st;
       } catch (e) {
         return defaultState();
       }
@@ -806,8 +857,73 @@
         b.classList.toggle('active', b.dataset.bank === bank);
       });
       renderRates();
+      renderLogoUpload();
       renderPrintTable();
     }
+
+    // ---------- Логотипы банков ----------
+    function renderLogoUpload() {
+      const bank = state.currentBank;
+      const logo = state.logos[bank];
+      const box = document.getElementById('logoUpload');
+      box.innerHTML = logo
+        ? `<img src="${logo}" alt=""><span>Свой логотип ${esc(BANKS[bank].name)}</span>
+           <button type="button" onclick="pickLogo()">Заменить</button>
+           <button type="button" onclick="resetLogo()">Убрать</button>`
+        : `<span>Логотип ${esc(BANKS[bank].name)}: загрузите оригинальный файл (PNG / SVG / JPG)</span>
+           <button type="button" onclick="pickLogo()">Загрузить логотип</button>`;
+    }
+
+    function pickLogo() {
+      const inp = document.getElementById('logoFile');
+      inp.value = '';
+      inp.click();
+    }
+
+    function resetLogo() {
+      delete state.logos[state.currentBank];
+      saveState();
+      renderLogoUpload();
+      renderPrintTable();
+    }
+
+    // Уменьшаем картинку до разумного размера, чтобы влезла в память браузера
+    function readLogoFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          if (file.type === 'image/svg+xml') return resolve(dataUrl);
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const max = 800;
+            const k = Math.min(1, max / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * k);
+            c.height = Math.round(img.height * k);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/png'));
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('logoFile').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        state.logos[state.currentBank] = await readLogoFile(file);
+        saveState();
+        renderLogoUpload();
+        renderPrintTable();
+      } catch (err) {
+        alert('Не получилось прочитать файл логотипа');
+      }
+    });
 
     function setVariantMode(mode) {
       state.variantMode = mode;
@@ -927,35 +1043,58 @@
         .map(m => ({ months: m, rate: parseFloat(state.rates[state.currentBank][m]) }));
     }
 
+    // Подбираем самый крупный шрифт, при котором прайс влезает в лист А4
+    // по ширине и высоте, а оставшееся место по высоте раздаём строкам таблицы.
     function fitToA4() {
       const page = document.getElementById('a4Page');
       const box = document.getElementById('a4FitBox');
-
-      box.style.transform = 'none';
-      box.style.width = '100%';
+      const wrap = box.querySelector('.price-table-wrap');
+      const table = document.getElementById('imobTable');
 
       const cs = getComputedStyle(page);
-      const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-      const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      const availW = page.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const availH = page.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      if (availW <= 0 || availH <= 0) return;
 
-      const availW = page.clientWidth - padX;
-      const mmToPx = page.offsetWidth / 210;
-      const targetPageH = 297 * mmToPx;
-      const availH = targetPageH - padY;
+      const rows = table.tBodies[0].rows.length;
+      table.style.height = 'auto';
 
-      const contentW = box.scrollWidth;
-      const contentH = box.scrollHeight;
+      const apply = fs => {
+        box.style.setProperty('--fs', fs + 'px');
+        // шапка и подвал растут вместе с таблицей, но не бесконечно
+        box.style.setProperty('--hs', Math.max(11, Math.min(fs, 17)) + 'px');
+      };
+      const fits = () =>
+        box.scrollHeight <= availH + 0.5 &&
+        table.scrollWidth <= wrap.clientWidth + 0.5;
 
-      const scaleW = contentW > availW ? availW / contentW : 1;
-      const scaleH = contentH > availH ? availH / contentH : 1;
-      const scale = Math.min(1, scaleW, scaleH);
+      const search = () => {
+        let lo = 4, hi = 40;
+        for (let i = 0; i < 18; i++) {
+          const mid = (lo + hi) / 2;
+          apply(mid);
+          if (fits()) lo = mid; else hi = mid;
+        }
+        return Math.floor(lo * 10) / 10;
+      };
 
-      if (scale < 1) {
-        box.style.width = (100 / scale) + '%';
-        box.style.transform = `scale(${scale})`;
-      } else {
-        box.style.width = '100%';
-        box.style.transform = 'none';
+      // Пробуем два вида ячеек рассрочки: «итого / в месяц» в одну строку
+      // и в две строки — берём тот, где шрифт получается крупнее.
+      table.classList.add('wide-cols');
+      const fsWide = search();
+      table.classList.remove('wide-cols');
+      const fsStacked = search();
+      const useWide = fsWide >= fsStacked;
+      table.classList.toggle('wide-cols', useWide);
+      const fs = useWide ? fsWide : fsStacked;
+      apply(fs);
+
+      // Растягиваем строки, чтобы таблица доходила до низа листа
+      if (rows > 0) {
+        const rest = availH - box.scrollHeight - 1;
+        if (rest > 0) {
+          table.style.height = (table.offsetHeight + rest) + 'px';
+        }
       }
     }
 
@@ -966,24 +1105,111 @@
       }, 60);
     }
 
+    // ---------- Скачивание PDF и фото ----------
+    const LIBS = {
+      html2canvas: 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+      jspdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
+    };
+    const loadedLibs = {};
+
+    function loadScript(url) {
+      if (!loadedLibs[url]) {
+        loadedLibs[url] = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = url;
+          s.onload = resolve;
+          s.onerror = () => {
+            delete loadedLibs[url];
+            reject(new Error('load failed'));
+          };
+          document.head.appendChild(s);
+        });
+      }
+      return loadedLibs[url];
+    }
+
+    function fileBaseName() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `imob-prais-${state.currentBank}-${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+    }
+
+    async function renderPageCanvas() {
+      await loadScript(LIBS.html2canvas);
+      const page = document.getElementById('a4Page');
+      fitToA4();
+      page.classList.add('exporting');
+      try {
+        return await window.html2canvas(page, {
+          scale: 3,
+          backgroundColor: '#ffffff',
+          useCORS: true,
+          logging: false,
+          windowWidth: Math.max(document.documentElement.scrollWidth, page.offsetWidth + 40)
+        });
+      } finally {
+        page.classList.remove('exporting');
+      }
+    }
+
+    function saveBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+
+    async function withBusy(btnId, label, fn) {
+      const btn = document.getElementById(btnId);
+      const old = btn.textContent;
+      btn.textContent = label;
+      btn.classList.add('busy');
+      try {
+        await fn();
+      } catch (e) {
+        console.error(e);
+        alert('Не получилось сохранить файл. Проверьте интернет и попробуйте ещё раз.');
+      } finally {
+        btn.textContent = old;
+        btn.classList.remove('busy');
+      }
+    }
+
+    function downloadImage() {
+      return withBusy('btnPng', 'Готовлю фото…', async () => {
+        const canvas = await renderPageCanvas();
+        const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+        saveBlob(blob, fileBaseName() + '.png');
+      });
+    }
+
+    function downloadPDF() {
+      return withBusy('btnPdf', 'Готовлю PDF…', async () => {
+        const [canvas] = await Promise.all([renderPageCanvas(), loadScript(LIBS.jspdf)]);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 210, 297, undefined, 'FAST');
+        saveBlob(pdf.output('blob'), fileBaseName() + '.pdf');
+      });
+    }
+
     function renderPrintTable() {
       const cfg = BANKS[state.currentBank];
       const activeTerms = getActiveTerms();
-      const table = document.getElementById('imobTable');
 
-      if (activeTerms.length <= 2) {
-        table.classList.add('wide-cols');
-      } else {
-        table.classList.remove('wide-cols');
-      }
-
-      document.getElementById('bankBadge').innerHTML = `
-        <div class="bank-icon-box" style="background:${cfg.color}">${cfg.logoHtml}</div>
-        <div class="bank-badge-text">
-          <span class="bank-badge-name">${cfg.name}</span>
-          <span class="bank-badge-sub">${cfg.sub}</span>
-        </div>
-      `;
+      const badge = document.getElementById('bankBadge');
+      const logo = state.logos[state.currentBank];
+      badge.classList.toggle('has-logo', !!logo);
+      badge.innerHTML = logo
+        ? `<img class="bank-logo-img" src="${logo}" alt="${esc(cfg.name)}">`
+        : `<div class="bank-badge-text">
+             <span class="bank-wordmark" style="color:${cfg.color}">${esc(cfg.name)}</span>
+             <span class="bank-badge-sub">${esc(cfg.sub)}</span>
+           </div>`;
 
       const today = new Date().toLocaleDateString('ru-RU');
       document.getElementById('sheetDateLine').textContent = `Прайс-лист от ${today} · Итого / в месяц`;
@@ -992,7 +1218,7 @@
       const head = document.getElementById('printHead');
       let th = `<th>Модель</th><th class="center">Жады</th><th class="center">Тип</th><th class="center">Нал</th>`;
       activeTerms.forEach(t => {
-        th += `<th class="center">${t.months} мес (${t.rate}%)</th>`;
+        th += `<th class="center">${t.months} мес</th>`;
       });
       head.innerHTML = th;
 
@@ -1058,8 +1284,10 @@
       b.classList.toggle('active', b.dataset.mode === state.variantMode);
     });
     renderRates();
+    renderLogoUpload();
     renderEditor();
     renderPrintTable();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitToA4);
   </script>
 </body>
 </html>

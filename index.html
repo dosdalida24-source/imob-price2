@@ -355,6 +355,16 @@
       overflow: hidden;
     }
 
+    .a4-page::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.2mm;
+      background: var(--brand);
+    }
+
     .a4-page.exporting {
       border: none;
       border-radius: 0;
@@ -453,13 +463,24 @@
     table.imob-table thead th {
       color: #6b7280;
       font-weight: 700;
-      font-size: 0.72em;
+      font-size: 0.7em;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       text-align: left;
-      padding: 1.5em 0.9em 1em;
+      padding: 1.6em 0.9em 0.9em;
       border-bottom: 1px solid #0b0b0c;
       white-space: nowrap;
+      vertical-align: bottom;
+      line-height: 1.3;
+    }
+
+    table.imob-table thead th .th-sub {
+      display: block;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #9ca3af;
+      text-transform: none;
+      font-size: 1.05em;
     }
 
     table.imob-table thead th.cash-col {
@@ -469,25 +490,8 @@
     table.imob-table .c { text-align: center; }
     table.imob-table .r { text-align: right; }
 
-    table.imob-table tbody td {
-      padding: 0.5em 0.9em;
-      border-bottom: 1px solid #ececef;
-      vertical-align: middle;
-      line-height: 1.25;
-    }
-
-    table.imob-table tbody tr.grp-end td,
-    table.imob-table tbody td.model-name {
-      border-bottom: 1px solid #b9bcc3;
-    }
-
-    table.imob-table tbody tr:last-child td,
-    table.imob-table tbody td.model-name.last {
-      border-bottom: none;
-    }
-
     table.imob-table th:first-child,
-    table.imob-table td.model-name {
+    table.imob-table td:first-child {
       padding-left: 0;
     }
 
@@ -496,15 +500,53 @@
       padding-right: 0;
     }
 
-    table.imob-table .inst-first {
-      border-left: 1px solid #ececef;
+    /* Заголовок модели — раздел на всю ширину */
+    table.imob-table tr.grp-head td {
+      padding: 1.25em 0 0.45em;
+      border-bottom: 1px solid #d4d6db;
+      vertical-align: bottom;
     }
 
-    .model-name {
-      font-weight: 700;
-      font-size: 1.08em;
-      letter-spacing: -0.01em;
+    table.imob-table tbody tr.grp-head:first-child td {
+      padding-top: 0.9em;
+    }
+
+    .grp-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55em;
+      font-weight: 800;
+      font-size: 1.16em;
+      letter-spacing: -0.02em;
       white-space: nowrap;
+    }
+
+    .grp-name::before {
+      content: "";
+      width: 0.22em;
+      height: 0.95em;
+      border-radius: 1px;
+      background: var(--brand);
+    }
+
+    /* Строки с ценами */
+    table.imob-table tr.price-row td {
+      padding: 0.45em 0.9em;
+      border-bottom: 1px solid #f0f0f2;
+      vertical-align: middle;
+      line-height: 1.2;
+    }
+
+    table.imob-table tr.price-row.grp-last td {
+      border-bottom: none;
+    }
+
+    table.imob-table tr.price-row td.storage-text {
+      padding-left: 0.77em;
+    }
+
+    table.imob-table .inst-first {
+      border-left: 1px solid #ececef;
     }
 
     .storage-text {
@@ -514,7 +556,7 @@
     }
 
     .variant {
-      font-size: 0.74em;
+      font-size: 0.72em;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -528,7 +570,7 @@
 
     .cash {
       font-weight: 800;
-      font-size: 1.12em;
+      font-size: 1.08em;
       color: var(--brand);
       letter-spacing: -0.01em;
       white-space: nowrap;
@@ -538,31 +580,39 @@
       white-space: nowrap;
     }
 
-    .inst-total {
-      display: block;
-      font-weight: 700;
-      font-size: 1em;
-    }
-
+    /* Главное в рассрочке — платёж в месяц */
     .inst-monthly {
       display: block;
-      color: #6b7280;
-      font-weight: 500;
-      font-size: 0.82em;
-      margin-top: 0.1em;
+      font-weight: 800;
+      font-size: 1.14em;
+      letter-spacing: -0.015em;
+      color: #0b0b0c;
     }
 
-    table.imob-table.wide-cols .inst-total,
-    table.imob-table.wide-cols .inst-monthly {
+    .inst-monthly .per {
+      font-size: 0.62em;
+      font-weight: 600;
+      color: #6b7280;
+      letter-spacing: 0;
+      margin-left: 0.2em;
+    }
+
+    .inst-total {
+      display: block;
+      font-weight: 500;
+      font-size: 0.76em;
+      color: #6b7280;
+      margin-top: 0.15em;
+    }
+
+    table.imob-table.wide-cols .inst-monthly,
+    table.imob-table.wide-cols .inst-total {
       display: inline;
-      font-size: 1em;
       margin: 0;
     }
 
-    table.imob-table.wide-cols .inst-monthly::before {
-      content: "  ·  ";
-      white-space: pre;
-      color: #c4c7cc;
+    table.imob-table.wide-cols .inst-total {
+      margin-left: 0.9em;
     }
 
     .empty-row td {
@@ -1358,11 +1408,11 @@
       badge.innerHTML = logo
         ? `<div class="bank-badge-text">
              <img class="bank-logo-img" src="${logo}" alt="${esc(cfg.name)}">
-             <span class="bank-badge-sub">Рассрочка · итого / в месяц</span>
+             <span class="bank-badge-sub">Рассрочка</span>
            </div>`
         : `<div class="bank-badge-text">
              <span class="bank-wordmark" style="color:${cfg.color}">${esc(cfg.name)}</span>
-             <span class="bank-badge-sub">Рассрочка · итого / в месяц</span>
+             <span class="bank-badge-sub">Рассрочка</span>
            </div>`;
 
       const today = new Date().toLocaleDateString('ru-RU');
@@ -1371,11 +1421,12 @@
       document.getElementById('outFootnote').textContent = state.footnote;
 
       const head = document.getElementById('printHead');
-      let th = `<th>Модель</th><th class="c">Жады</th>${android ? '' : '<th class="c">Тип</th>'}<th class="r cash-col">Нал</th>`;
+      let th = `<th>Жады</th>${android ? '' : '<th class="c">Тип</th>'}<th class="r cash-col">Нал</th>`;
       activeTerms.forEach((t, i) => {
-        th += `<th class="r${i === 0 ? ' inst-first' : ''}">${t.months} мес</th>`;
+        th += `<th class="r${i === 0 ? ' inst-first' : ''}">${t.months} мес<span class="th-sub">в месяц · итого</span></th>`;
       });
       head.innerHTML = th;
+      const colCount = (android ? 2 : 3) + activeTerms.length;
 
       // Собираем строки: у iPhone по строке на eSIM и SIM, у Android — одна цена
       const rows = [];
@@ -1394,27 +1445,25 @@
         }
       });
 
-      // Одинаковые модели подряд объединяем в одну группу
+      // Одинаковые модели подряд — один раздел с заголовком
       const key = r => String(r.item.model || '').trim().toLowerCase();
       const body = document.getElementById('printBody');
       body.innerHTML = '';
       const renderedRows = rows.length;
 
       rows.forEach((r, i) => {
-        const startsGroup = i === 0 || key(rows[i - 1]) !== key(r) || !key(r);
-        const endsGroup = i === rows.length - 1 || key(rows[i + 1]) !== key(r) || !key(r);
-        let span = 1;
-        if (startsGroup) {
-          while (i + span < rows.length && key(r) && key(rows[i + span]) === key(r)) span++;
-        }
-        const isLastGroup = i + span >= rows.length;
-        const cash = Math.max(0, r.cash);
+        const startsGroup = i === 0 || key(rows[i - 1]) !== key(r);
+        const endsGroup = i === rows.length - 1 || key(rows[i + 1]) !== key(r);
 
-        let html = '';
-        if (startsGroup) {
-          html += `<td class="model-name${isLastGroup ? ' last' : ''}" rowspan="${span}">${esc(r.item.model)}</td>`;
+        if (startsGroup && key(r)) {
+          const hr = document.createElement('tr');
+          hr.className = 'grp-head';
+          hr.innerHTML = `<td colspan="${colCount}"><span class="grp-name">${esc(r.item.model.trim())}</span></td>`;
+          body.appendChild(hr);
         }
-        html += `<td class="c storage-text">${esc(r.item.storage)}</td>`;
+
+        const cash = Math.max(0, r.cash);
+        let html = `<td class="storage-text">${esc(r.item.storage)}</td>`;
         if (!android) {
           html += `<td class="c"><span class="variant ${r.type === 'SIM' ? 'sim' : ''}">${r.type}</span></td>`;
         }
@@ -1422,11 +1471,11 @@
         activeTerms.forEach((t, k) => {
           const total = cash * (1 + t.rate / 100);
           const monthly = total / t.months;
-          html += `<td class="r inst-cell${k === 0 ? ' inst-first' : ''}"><span class="inst-total">${fmt(total)}</span><span class="inst-monthly">${fmt(monthly)} / мес</span></td>`;
+          html += `<td class="r inst-cell${k === 0 ? ' inst-first' : ''}"><span class="inst-monthly">${fmt(monthly)}<span class="per">/мес</span></span><span class="inst-total">итого ${fmt(total)}</span></td>`;
         });
 
         const tr = document.createElement('tr');
-        if (endsGroup) tr.className = 'grp-end';
+        tr.className = 'price-row' + (endsGroup ? ' grp-last' : '');
         tr.innerHTML = html;
         body.appendChild(tr);
       });
@@ -1434,7 +1483,7 @@
       if (renderedRows === 0) {
         const tr = document.createElement('tr');
         tr.className = 'empty-row';
-        tr.innerHTML = `<td colspan="${(android ? 3 : 4) + activeTerms.length}">Добавьте модели и цены в списке выше</td>`;
+        tr.innerHTML = `<td colspan="${colCount}">Добавьте модели и цены в списке выше</td>`;
         body.appendChild(tr);
       }
 

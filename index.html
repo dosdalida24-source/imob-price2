@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>imob. — Генератор прайсов для печати</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f4f5f7;
@@ -366,76 +369,78 @@
       --hs: 12px;
     }
 
+    /* ---------- Лист прайса ---------- */
+    .a4-fit-box {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-feature-settings: "tnum" 1, "cv11" 1;
+      color: #0b0b0c;
+    }
+
     .sheet-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 1em;
-      margin-bottom: 1em;
+      align-items: flex-end;
+      gap: 1.5em;
+      padding-bottom: 1em;
+      border-bottom: 2px solid #0b0b0c;
       font-size: var(--hs);
     }
 
     .imob-logo {
-      font-size: 2.8em;
+      font-size: 3.1em;
       font-weight: 800;
       color: var(--brand);
-      letter-spacing: -0.04em;
-      line-height: 1;
+      letter-spacing: -0.055em;
+      line-height: 0.9;
     }
 
     .sheet-subtitle {
-      font-size: 1em;
-      color: var(--muted);
-      margin-top: 0.25em;
-      font-weight: 500;
+      font-size: 0.78em;
+      color: #6b7280;
+      margin-top: 0.9em;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
     }
 
     .bank-card-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8em;
-      padding: 0.6em 1.1em;
-      border-radius: 1em;
-      border: 1.5px solid var(--line);
-      background: #fafafa;
+      display: flex;
+      align-items: flex-end;
       flex-shrink: 0;
-    }
-
-    .bank-card-badge.has-logo {
-      padding: 0.5em 0.9em;
-      background: #fff;
+      text-align: right;
     }
 
     .bank-logo-img {
       display: block;
-      height: 3.2em;
-      max-width: 16em;
+      height: 3em;
+      max-width: 15em;
       object-fit: contain;
-    }
-
-    .bank-wordmark {
-      font-size: 1.7em;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1;
     }
 
     .bank-badge-text {
       display: flex;
       flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .bank-wordmark {
+      font-size: 1.75em;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1;
     }
 
     .bank-badge-sub {
-      font-size: 0.85em;
-      color: var(--muted);
+      font-size: 0.78em;
+      color: #6b7280;
       font-weight: 600;
-      margin-top: 0.3em;
+      margin-top: 0.9em;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
     }
 
     .price-table-wrap {
-      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid #e5e7eb;
     }
 
     table.imob-table {
@@ -446,71 +451,86 @@
     }
 
     table.imob-table thead th {
-      background: linear-gradient(90deg, #ff5b14 0%, #ff4500 100%);
-      color: #ffffff;
+      color: #6b7280;
       font-weight: 700;
+      font-size: 0.72em;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
       text-align: left;
-      padding: 0.7em 0.7em;
-      font-size: 0.95em;
-      line-height: 1.2;
+      padding: 1.5em 0.9em 1em;
+      border-bottom: 1px solid #0b0b0c;
+      white-space: nowrap;
     }
 
-    table.imob-table thead th.center,
-    table.imob-table tbody td.center {
-      text-align: center;
+    table.imob-table thead th.cash-col {
+      color: var(--brand);
     }
 
-    table.imob-table tbody tr:nth-child(even) {
-      background: #fafafa;
-    }
+    table.imob-table .c { text-align: center; }
+    table.imob-table .r { text-align: right; }
 
     table.imob-table tbody td {
-      padding: 0.55em 0.7em;
-      border-bottom: 1px solid #f0f1f3;
+      padding: 0.5em 0.9em;
+      border-bottom: 1px solid #ececef;
       vertical-align: middle;
       line-height: 1.25;
     }
 
-    table.imob-table tbody tr:last-child td {
+    table.imob-table tbody tr.grp-end td,
+    table.imob-table tbody td.model-name {
+      border-bottom: 1px solid #b9bcc3;
+    }
+
+    table.imob-table tbody tr:last-child td,
+    table.imob-table tbody td.model-name.last {
       border-bottom: none;
+    }
+
+    table.imob-table th:first-child,
+    table.imob-table td.model-name {
+      padding-left: 0;
+    }
+
+    table.imob-table th:last-child,
+    table.imob-table td:last-child {
+      padding-right: 0;
+    }
+
+    table.imob-table .inst-first {
+      border-left: 1px solid #ececef;
     }
 
     .model-name {
       font-weight: 700;
-      color: #111827;
+      font-size: 1.08em;
+      letter-spacing: -0.01em;
       white-space: nowrap;
     }
 
     .storage-text {
       font-weight: 600;
-      color: #4b5563;
-      white-space: nowrap;
-    }
-
-    .variant-pill {
-      display: inline-block;
-      font-size: 0.82em;
-      font-weight: 700;
-      padding: 0.2em 0.5em;
-      border-radius: 0.45em;
-      background: #f3f4f6;
       color: #374151;
       white-space: nowrap;
     }
 
-    .variant-pill.sim {
-      background: var(--brand-soft);
-      color: var(--brand-dark);
+    .variant {
+      font-size: 0.74em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      white-space: nowrap;
     }
 
-    .cash-pill {
-      display: inline-block;
+    .variant.sim {
+      color: #0b0b0c;
+    }
+
+    .cash {
       font-weight: 800;
-      color: var(--brand-dark);
-      background: var(--brand-soft);
-      padding: 0.25em 0.6em;
-      border-radius: 999px;
-      font-size: 1em;
+      font-size: 1.12em;
+      color: var(--brand);
+      letter-spacing: -0.01em;
       white-space: nowrap;
     }
 
@@ -521,46 +541,66 @@
     .inst-total {
       display: block;
       font-weight: 700;
-      color: #111827;
       font-size: 1em;
     }
 
     .inst-monthly {
       display: block;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.85em;
+      color: #6b7280;
+      font-weight: 500;
+      font-size: 0.82em;
+      margin-top: 0.1em;
     }
 
     table.imob-table.wide-cols .inst-total,
     table.imob-table.wide-cols .inst-monthly {
       display: inline;
       font-size: 1em;
+      margin: 0;
     }
+
     table.imob-table.wide-cols .inst-monthly::before {
-      content: " / ";
+      content: "  ·  ";
+      white-space: pre;
+      color: #c4c7cc;
+    }
+
+    .empty-row td {
       color: #9ca3af;
+      text-align: center;
+      padding: 3em 1em !important;
     }
 
     .sheet-contacts {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 0.8em;
-      margin-top: 1em;
-      padding-top: 0.8em;
-      border-top: 1px solid var(--line);
+      align-items: baseline;
+      gap: 1em;
+      padding-top: 1em;
+      border-top: 2px solid #0b0b0c;
       font-size: var(--hs);
-      font-weight: 600;
-      color: #374151;
+      font-weight: 700;
     }
 
-    .sheet-footnote {
-      margin-top: 0.5em;
-      text-align: center;
-      font-size: var(--hs);
+    .sheet-contacts .lbl {
+      display: block;
+      font-size: 0.68em;
       font-weight: 600;
-      color: var(--brand-dark);
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.35em;
+    }
+
+    .sheet-contacts > div:nth-child(2) { text-align: center; }
+    .sheet-contacts > div:last-child { text-align: right; }
+
+    .sheet-footnote {
+      margin-top: 1em;
+      font-size: calc(var(--hs) * 0.82);
+      font-weight: 500;
+      color: #6b7280;
+      text-align: center;
     }
 
     .logo-upload {
@@ -642,40 +682,6 @@
       .android-mode.editor-head { display: none; }
       .android-mode .editor-row { grid-template-columns: 1fr 1fr; }
       .cat-tab { font-size: 14px; padding: 12px 10px; }
-    }
-
-    /* ---------- Лист Android: свой стиль ---------- */
-    .sheet-cat {
-      display: none;
-    }
-
-    .theme-android .sheet-cat {
-      display: inline-block;
-      margin-left: 0.3em;
-      padding: 0.18em 0.45em;
-      border-radius: 0.35em;
-      background: #111827;
-      color: #3ddc84;
-      font-size: 0.38em;
-      letter-spacing: 0.02em;
-      vertical-align: middle;
-      transform: translateY(-0.15em);
-    }
-
-    .theme-android table.imob-table thead th {
-      background: #111827;
-    }
-
-    .theme-android table.imob-table thead th:first-child {
-      box-shadow: inset 0.35em 0 0 #3ddc84;
-    }
-
-    .theme-android table.imob-table tbody tr:nth-child(even) {
-      background: #f6f7f9;
-    }
-
-    .theme-android .price-table-wrap {
-      border-color: #d1d5db;
     }
 
     @media print {
@@ -828,7 +834,7 @@
         <div class="a4-fit-box" id="a4FitBox">
           <div class="sheet-top">
             <div>
-              <div class="imob-logo">imob.<span class="sheet-cat" id="sheetCat"></span></div>
+              <div class="imob-logo">imob.</div>
               <div class="sheet-subtitle" id="sheetDateLine">Прайс-лист · Рассрочка и оплата наличными</div>
             </div>
             <div class="bank-card-badge" id="bankBadge"></div>
@@ -844,9 +850,9 @@
           </div>
 
           <div class="sheet-contacts">
-            <span>Instagram: @imob_aqtobe</span>
-            <span>Тел: 8 707 302 80 40</span>
-            <span>Адрес: 11 мкр, 144Б к3</span>
+            <div><span class="lbl">Instagram</span>@imob_aqtobe</div>
+            <div><span class="lbl">Телефон</span>8 707 302 80 40</div>
+            <div><span class="lbl">Адрес</span>11 мкр, 144Б к3</div>
           </div>
           <div class="sheet-footnote" id="outFootnote">*Жеңілдікпен баға тек қолма-қол төлем кезінде</div>
         </div>
@@ -1090,8 +1096,6 @@
         ? '1. Android и другие — модели и цена на нал (₸)'
         : '1. iPhone — модели и цена на нал (₸)';
       document.getElementById('variantField').style.display = android ? 'none' : '';
-      document.getElementById('a4Page').classList.toggle('theme-android', android);
-      document.getElementById('sheetCat').textContent = android ? 'Android' : '';
 
       const head = document.getElementById('editorHead');
       head.classList.toggle('android-mode', android);
@@ -1352,74 +1356,85 @@
       const logo = state.logos[state.currentBank];
       badge.classList.toggle('has-logo', !!logo);
       badge.innerHTML = logo
-        ? `<img class="bank-logo-img" src="${logo}" alt="${esc(cfg.name)}">`
+        ? `<div class="bank-badge-text">
+             <img class="bank-logo-img" src="${logo}" alt="${esc(cfg.name)}">
+             <span class="bank-badge-sub">Рассрочка · итого / в месяц</span>
+           </div>`
         : `<div class="bank-badge-text">
              <span class="bank-wordmark" style="color:${cfg.color}">${esc(cfg.name)}</span>
-             <span class="bank-badge-sub">${esc(cfg.sub)}</span>
+             <span class="bank-badge-sub">Рассрочка · итого / в месяц</span>
            </div>`;
 
       const today = new Date().toLocaleDateString('ru-RU');
-      document.getElementById('sheetDateLine').textContent = `Прайс-лист от ${today} · Итого / в месяц`;
+      const android = isAndroid();
+      document.getElementById('sheetDateLine').textContent = `Прайс-лист · ${today}`;
       document.getElementById('outFootnote').textContent = state.footnote;
 
       const head = document.getElementById('printHead');
-      const android = isAndroid();
-      let th = `<th>Модель</th><th class="center">Жады</th>${android ? '' : '<th class="center">Тип</th>'}<th class="center">Нал</th>`;
-      activeTerms.forEach(t => {
-        th += `<th class="center">${t.months} мес</th>`;
+      let th = `<th>Модель</th><th class="c">Жады</th>${android ? '' : '<th class="c">Тип</th>'}<th class="r cash-col">Нал</th>`;
+      activeTerms.forEach((t, i) => {
+        th += `<th class="r${i === 0 ? ' inst-first' : ''}">${t.months} мес</th>`;
       });
       head.innerHTML = th;
 
-      const body = document.getElementById('printBody');
-      body.innerHTML = '';
-      let renderedRows = 0;
-
+      // Собираем строки: у iPhone по строке на eSIM и SIM, у Android — одна цена
+      const rows = [];
       curItems().forEach(item => {
-        const variants = [];
         if (android) {
           if (item.cash !== '' && item.cash !== null && item.cash !== undefined) {
-            variants.push({ type: '', cash: Number(item.cash), isSim: false });
+            rows.push({ item, type: '', cash: Number(item.cash) });
           }
-        } else {
+          return;
+        }
         if ((state.variantMode === 'both' || state.variantMode === 'esim') && item.esimCash !== '' && item.esimCash !== null) {
-          variants.push({ type: 'eSIM', cash: Number(item.esimCash), isSim: false });
+          rows.push({ item, type: 'eSIM', cash: Number(item.esimCash) });
         }
         if ((state.variantMode === 'both' || state.variantMode === 'sim') && item.simCash !== '' && item.simCash !== null) {
-          variants.push({ type: 'SIM', cash: Number(item.simCash), isSim: true });
+          rows.push({ item, type: 'SIM', cash: Number(item.simCash) });
         }
+      });
+
+      // Одинаковые модели подряд объединяем в одну группу
+      const key = r => String(r.item.model || '').trim().toLowerCase();
+      const body = document.getElementById('printBody');
+      body.innerHTML = '';
+      const renderedRows = rows.length;
+
+      rows.forEach((r, i) => {
+        const startsGroup = i === 0 || key(rows[i - 1]) !== key(r) || !key(r);
+        const endsGroup = i === rows.length - 1 || key(rows[i + 1]) !== key(r) || !key(r);
+        let span = 1;
+        if (startsGroup) {
+          while (i + span < rows.length && key(r) && key(rows[i + span]) === key(r)) span++;
         }
+        const isLastGroup = i + span >= rows.length;
+        const cash = Math.max(0, r.cash);
 
-        variants.forEach(v => {
-          renderedRows++;
-          const finalCash = Math.max(0, v.cash);
-
-          let rowHtml = `
-            <td class="model-name">${esc(item.model)}</td>
-            <td class="center storage-text">${esc(item.storage)}</td>
-            ${android ? '' : `<td class="center"><span class="variant-pill ${v.isSim ? 'sim' : ''}">${v.type}</span></td>`}
-            <td class="center"><span class="cash-pill">${fmt(finalCash)}</span></td>
-          `;
-
-          activeTerms.forEach(t => {
-            const total = finalCash * (1 + t.rate / 100);
-            const monthly = total / t.months;
-            rowHtml += `
-              <td class="center inst-cell">
-                <span class="inst-total">${fmt(total)}</span><span class="inst-monthly">${fmt(monthly)}/мес</span>
-              </td>
-            `;
-          });
-
-          const tr = document.createElement('tr');
-          tr.innerHTML = rowHtml;
-          body.appendChild(tr);
+        let html = '';
+        if (startsGroup) {
+          html += `<td class="model-name${isLastGroup ? ' last' : ''}" rowspan="${span}">${esc(r.item.model)}</td>`;
+        }
+        html += `<td class="c storage-text">${esc(r.item.storage)}</td>`;
+        if (!android) {
+          html += `<td class="c"><span class="variant ${r.type === 'SIM' ? 'sim' : ''}">${r.type}</span></td>`;
+        }
+        html += `<td class="r"><span class="cash">${fmt(cash)}</span></td>`;
+        activeTerms.forEach((t, k) => {
+          const total = cash * (1 + t.rate / 100);
+          const monthly = total / t.months;
+          html += `<td class="r inst-cell${k === 0 ? ' inst-first' : ''}"><span class="inst-total">${fmt(total)}</span><span class="inst-monthly">${fmt(monthly)} / мес</span></td>`;
         });
+
+        const tr = document.createElement('tr');
+        if (endsGroup) tr.className = 'grp-end';
+        tr.innerHTML = html;
+        body.appendChild(tr);
       });
 
       if (renderedRows === 0) {
         const tr = document.createElement('tr');
-        const cols = (android ? 3 : 4) + activeTerms.length;
-        tr.innerHTML = `<td colspan="${cols}" class="center" style="color:#9ca3af; padding:2em 1em;">Добавьте модели и цены в списке выше</td>`;
+        tr.className = 'empty-row';
+        tr.innerHTML = `<td colspan="${(android ? 3 : 4) + activeTerms.length}">Добавьте модели и цены в списке выше</td>`;
         body.appendChild(tr);
       }
 

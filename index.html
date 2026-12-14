@@ -593,6 +593,91 @@
       pointer-events: none;
     }
 
+    /* ---------- Переключатель iPhone / Android ---------- */
+    .cat-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+      max-width: 560px;
+    }
+
+    .cat-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .cat-tab svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .cat-tab.active {
+      color: var(--text);
+      border-color: var(--text);
+      box-shadow: 0 0 0 1px var(--text);
+    }
+
+    .cat-tab[data-cat="android"].active svg {
+      color: #3ddc84;
+    }
+
+    /* Редактор Android: модель, память, одна цена */
+    .android-mode.editor-head,
+    .android-mode .editor-row {
+      grid-template-columns: 1.6fr 0.8fr 1.6fr 66px;
+    }
+
+    @media (max-width: 720px) {
+      .android-mode.editor-head { display: none; }
+      .android-mode .editor-row { grid-template-columns: 1fr 1fr; }
+      .cat-tab { font-size: 14px; padding: 12px 10px; }
+    }
+
+    /* ---------- Лист Android: свой стиль ---------- */
+    .sheet-cat {
+      display: none;
+    }
+
+    .theme-android .sheet-cat {
+      display: inline-block;
+      margin-left: 0.3em;
+      padding: 0.18em 0.45em;
+      border-radius: 0.35em;
+      background: #111827;
+      color: #3ddc84;
+      font-size: 0.38em;
+      letter-spacing: 0.02em;
+      vertical-align: middle;
+      transform: translateY(-0.15em);
+    }
+
+    .theme-android table.imob-table thead th {
+      background: #111827;
+    }
+
+    .theme-android table.imob-table thead th:first-child {
+      box-shadow: inset 0.35em 0 0 #3ddc84;
+    }
+
+    .theme-android table.imob-table tbody tr:nth-child(even) {
+      background: #f6f7f9;
+    }
+
+    .theme-android .price-table-wrap {
+      border-color: #d1d5db;
+    }
+
     @media print {
       @page {
         size: A4 portrait;
@@ -617,6 +702,7 @@
       }
 
       .topbar,
+      .cat-tabs,
       .builder-grid {
         display: none !important;
       }
@@ -660,28 +746,33 @@
       </div>
     </div>
 
+    <div class="cat-tabs" role="tablist">
+      <button type="button" class="cat-tab" data-cat="iphone" onclick="selectCategory('iphone')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 12.7c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.3zM14.1 5.3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+        <span>iPhone</span>
+      </button>
+      <button type="button" class="cat-tab" data-cat="android" onclick="selectCategory('android')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A9.7 9.7 0 0 0 1.5 17h21a9.7 9.7 0 0 0-4.9-7.5zM7 14.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+        <span>Android и другие</span>
+      </button>
+    </div>
+
     <div class="builder-grid">
       <div class="panel">
         <div class="panel-title">
-          <span>1. Модели и цена на нал (₸)</span>
+          <span id="panel1Title">1. Модели и цена на нал (₸)</span>
           <div style="display:flex; align-items:center; gap:8px;">
             <span id="rowCountBadge" style="font-weight:600; color:var(--brand-dark);"></span>
             <button type="button" class="insert-top-btn" onclick="addRowAt(0)">+ Добавить в начало</button>
           </div>
         </div>
 
-        <div class="editor-head">
-          <div>Модель</div>
-          <div>Жады</div>
-          <div>eSIM Нал</div>
-          <div>SIM Нал</div>
-          <div style="text-align:right;">Место</div>
-        </div>
+        <div class="editor-head" id="editorHead"></div>
 
         <div class="editor-list" id="editorList"></div>
 
         <div style="margin-top:10px;">
-          <button type="button" style="width:100%;" onclick="addRowAt(state.items.length)">+ Добавить модель в конец списка</button>
+          <button type="button" style="width:100%;" onclick="addRowAt(curItems().length)">+ Добавить модель в конец списка</button>
         </div>
 
         <div class="bulk-bar">
@@ -717,7 +808,7 @@
 
         <div class="rates-grid" id="ratesGrid"></div>
 
-        <div class="field">
+        <div class="field" id="variantField">
           <label>Какие версии выводить на печать</label>
           <div class="mode-switch">
             <button type="button" class="mode-btn active" data-mode="both" onclick="setVariantMode('both')">eSIM + SIM</button>
@@ -737,7 +828,7 @@
         <div class="a4-fit-box" id="a4FitBox">
           <div class="sheet-top">
             <div>
-              <div class="imob-logo">imob.</div>
+              <div class="imob-logo">imob.<span class="sheet-cat" id="sheetCat"></span></div>
               <div class="sheet-subtitle" id="sheetDateLine">Прайс-лист · Рассрочка и оплата наличными</div>
             </div>
             <div class="bank-card-badge" id="bankBadge"></div>
@@ -802,6 +893,11 @@
       }
     };
 
+    const CATS = {
+      iphone:  { key: 'items',        label: 'iPhone' },
+      android: { key: 'androidItems', label: 'Android' }
+    };
+
     let state = loadState();
 
     function defaultState() {
@@ -815,7 +911,11 @@
           home:  { 6: '', 12: '', 24: '' }
         },
         logos: {},
-        items: JSON.parse(JSON.stringify(INITIAL_ITEMS))
+        category: 'iphone',
+        items: JSON.parse(JSON.stringify(INITIAL_ITEMS)),
+        androidItems: [
+          { id: 'a1', model: '', storage: '256GB', cash: '' }
+        ]
       };
     }
 
@@ -826,6 +926,9 @@
         const parsed = JSON.parse(raw);
         const st = { ...defaultState(), ...parsed };
         if (!st.logos || typeof st.logos !== 'object') st.logos = {};
+        if (!Array.isArray(st.items)) st.items = [];
+        if (!Array.isArray(st.androidItems)) st.androidItems = [];
+        if (!CATS[st.category]) st.category = 'iphone';
         return st;
       } catch (e) {
         return defaultState();
@@ -954,18 +1057,66 @@
       });
     }
 
+    // ---------- Разделы: iPhone и Android ----------
+    function isAndroid() {
+      return state.category === 'android';
+    }
+
+    function curItems() {
+      return state[CATS[state.category].key];
+    }
+
+    function setCurItems(arr) {
+      state[CATS[state.category].key] = arr;
+    }
+
+    function selectCategory(cat) {
+      if (!CATS[cat]) return;
+      state.category = cat;
+      saveState();
+      renderCategory();
+      renderEditor();
+      renderPrintTable();
+    }
+
+    function renderCategory() {
+      const android = isAndroid();
+      document.querySelectorAll('.cat-tab').forEach(b => {
+        const on = b.dataset.cat === state.category;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.getElementById('panel1Title').textContent = android
+        ? '1. Android и другие — модели и цена на нал (₸)'
+        : '1. iPhone — модели и цена на нал (₸)';
+      document.getElementById('variantField').style.display = android ? 'none' : '';
+      document.getElementById('a4Page').classList.toggle('theme-android', android);
+      document.getElementById('sheetCat').textContent = android ? 'Android' : '';
+
+      const head = document.getElementById('editorHead');
+      head.classList.toggle('android-mode', android);
+      document.getElementById('editorList').classList.toggle('android-mode', android);
+      head.innerHTML = android
+        ? `<div>Модель</div><div>Жады</div><div>Нал</div><div style="text-align:right;">Место</div>`
+        : `<div>Модель</div><div>Жады</div><div>eSIM Нал</div><div>SIM Нал</div><div style="text-align:right;">Место</div>`;
+    }
+
     function renderEditor() {
       const list = document.getElementById('editorList');
       list.innerHTML = '';
+      const android = isAndroid();
 
-      state.items.forEach((item, index) => {
+      curItems().forEach((item, index) => {
         const row = document.createElement('div');
         row.className = 'editor-row';
+        const priceInputs = android
+          ? `<input type="number" step="5000" value="${esc(item.cash)}" placeholder="Цена на нал" data-k="cash" />`
+          : `<input type="number" step="5000" value="${esc(item.esimCash)}" placeholder="— (нет)" data-k="esimCash" />
+             <input type="number" step="5000" value="${esc(item.simCash)}" placeholder="— (нет)" data-k="simCash" />`;
         row.innerHTML = `
-          <input type="text" value="${esc(item.model)}" placeholder="Модель" data-k="model" />
+          <input type="text" value="${esc(item.model)}" placeholder="${android ? 'Напр. Samsung Galaxy S25' : 'Модель'}" data-k="model" />
           <input type="text" value="${esc(item.storage)}" placeholder="Жады" data-k="storage" />
-          <input type="number" step="5000" value="${esc(item.esimCash)}" placeholder="— (нет)" data-k="esimCash" />
-          <input type="number" step="5000" value="${esc(item.simCash)}" placeholder="— (нет)" data-k="simCash" />
+          ${priceInputs}
           <div class="row-actions">
             <button type="button" class="mini-btn insert-btn" title="Вставить модель ниже" onclick="addRowAt(${index + 1})">+</button>
             <button type="button" class="mini-btn del-btn" title="Удалить строку">✕</button>
@@ -986,7 +1137,7 @@
         });
 
         row.querySelector('.del-btn').addEventListener('click', () => {
-          state.items = state.items.filter(x => x.id !== item.id);
+          setCurItems(curItems().filter(x => x.id !== item.id));
           saveState();
           renderEditor();
           renderPrintTable();
@@ -997,15 +1148,12 @@
     }
 
     function addRowAt(index) {
-      const safeIndex = Math.max(0, Math.min(index, state.items.length));
-      const newItem = {
-        id: Date.now() + Math.random(),
-        model: '',
-        storage: '256GB',
-        esimCash: '',
-        simCash: ''
-      };
-      state.items.splice(safeIndex, 0, newItem);
+      const items = curItems();
+      const safeIndex = Math.max(0, Math.min(index, items.length));
+      const newItem = isAndroid()
+        ? { id: Date.now() + Math.random(), model: '', storage: '256GB', cash: '' }
+        : { id: Date.now() + Math.random(), model: '', storage: '256GB', esimCash: '', simCash: '' };
+      items.splice(safeIndex, 0, newItem);
       saveState();
       renderEditor();
       renderPrintTable();
@@ -1023,11 +1171,10 @@
     function applyBulkAdjust() {
       const val = parseFloat(document.getElementById('bulkAdjustInput').value);
       if (Number.isNaN(val)) return;
-      state.items = state.items.map(it => ({
-        ...it,
-        esimCash: it.esimCash !== '' && it.esimCash !== null ? Math.max(0, Number(it.esimCash) + val) : '',
-        simCash: it.simCash !== '' && it.simCash !== null ? Math.max(0, Number(it.simCash) + val) : ''
-      }));
+      const shift = v => (v !== '' && v !== null && v !== undefined ? Math.max(0, Number(v) + val) : '');
+      setCurItems(curItems().map(it => isAndroid()
+        ? { ...it, cash: shift(it.cash) }
+        : { ...it, esimCash: shift(it.esimCash), simCash: shift(it.simCash) }));
       saveState();
       renderEditor();
       renderPrintTable();
@@ -1131,7 +1278,7 @@
     function fileBaseName() {
       const d = new Date();
       const pad = n => String(n).padStart(2, '0');
-      return `imob-prais-${state.currentBank}-${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+      return `imob-prais-${state.category}-${state.currentBank}-${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
     }
 
     async function renderPageCanvas() {
@@ -1216,7 +1363,8 @@
       document.getElementById('outFootnote').textContent = state.footnote;
 
       const head = document.getElementById('printHead');
-      let th = `<th>Модель</th><th class="center">Жады</th><th class="center">Тип</th><th class="center">Нал</th>`;
+      const android = isAndroid();
+      let th = `<th>Модель</th><th class="center">Жады</th>${android ? '' : '<th class="center">Тип</th>'}<th class="center">Нал</th>`;
       activeTerms.forEach(t => {
         th += `<th class="center">${t.months} мес</th>`;
       });
@@ -1226,13 +1374,19 @@
       body.innerHTML = '';
       let renderedRows = 0;
 
-      state.items.forEach(item => {
+      curItems().forEach(item => {
         const variants = [];
+        if (android) {
+          if (item.cash !== '' && item.cash !== null && item.cash !== undefined) {
+            variants.push({ type: '', cash: Number(item.cash), isSim: false });
+          }
+        } else {
         if ((state.variantMode === 'both' || state.variantMode === 'esim') && item.esimCash !== '' && item.esimCash !== null) {
           variants.push({ type: 'eSIM', cash: Number(item.esimCash), isSim: false });
         }
         if ((state.variantMode === 'both' || state.variantMode === 'sim') && item.simCash !== '' && item.simCash !== null) {
           variants.push({ type: 'SIM', cash: Number(item.simCash), isSim: true });
+        }
         }
 
         variants.forEach(v => {
@@ -1242,7 +1396,7 @@
           let rowHtml = `
             <td class="model-name">${esc(item.model)}</td>
             <td class="center storage-text">${esc(item.storage)}</td>
-            <td class="center"><span class="variant-pill ${v.isSim ? 'sim' : ''}">${v.type}</span></td>
+            ${android ? '' : `<td class="center"><span class="variant-pill ${v.isSim ? 'sim' : ''}">${v.type}</span></td>`}
             <td class="center"><span class="cash-pill">${fmt(finalCash)}</span></td>
           `;
 
@@ -1261,6 +1415,13 @@
           body.appendChild(tr);
         });
       });
+
+      if (renderedRows === 0) {
+        const tr = document.createElement('tr');
+        const cols = (android ? 3 : 4) + activeTerms.length;
+        tr.innerHTML = `<td colspan="${cols}" class="center" style="color:#9ca3af; padding:2em 1em;">Добавьте модели и цены в списке выше</td>`;
+        body.appendChild(tr);
+      }
 
       document.getElementById('rowCountBadge').textContent = `Строк в прайсе: ${renderedRows}`;
 
@@ -1283,6 +1444,7 @@
     document.querySelectorAll('.mode-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.mode === state.variantMode);
     });
+    renderCategory();
     renderRates();
     renderLogoUpload();
     renderEditor();
